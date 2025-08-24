@@ -1,0 +1,17 @@
+-- Create database then run this
+-- CREATE DATABASE mehendi_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- USE mehendi_shop;
+
+CREATE TABLE IF NOT EXISTS orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  phone VARCHAR(40) NOT NULL,
+  address TEXT NOT NULL,
+  product_name VARCHAR(160) NOT NULL,
+  quantity INT NOT NULL DEFAULT 1,
+  price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  total DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  payment_method VARCHAR(20) NOT NULL DEFAULT 'COD',
+  status VARCHAR(20) NOT NULL DEFAULT 'Pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
